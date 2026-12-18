@@ -2,324 +2,599 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ejiogu Onyinyechi Stephanie — Sales, Product Management &amp; Import Supply</title>
+  <meta name="description" content="Imported kitchen & home supply, sales and product management, and event ushering. Trusted by 2,000+ customers nationwide." />
+  <meta name="theme-color" content="#0e0e10" />
+  <!-- Link previews when the site is shared on WhatsApp, Facebook, X etc. -->
+  <meta property="og:title" content="Stephanie Ejiogu — Import Supply, Sales & Event Ushering" />
+  <meta property="og:description" content="Kitchen & home supply trusted by 2,000+ customers nationwide. Order, hire or refer in one tap." />
+  <meta property="og:image" content="hero.jpeg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6f44a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='40' fill='%23121212'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Responsive Ambient Background Layers -->
+  <!-- Custom cursor (desktop only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient background -->
   <div class="bg-canvas" aria-hidden="true">
     <div class="bg-grid"></div>
     <div class="bg-orb orb-purple"></div>
     <div class="bg-orb orb-lime"></div>
     <div class="bg-spotlight" id="bgSpotlight"></div>
+    <canvas id="particles"></canvas>
+    <div class="bg-noise"></div>
   </div>
 
-  <!-- Top Navigation -->
-  <header class="navbar">
-    <a href="#home" class="brand">
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="brand" data-cursor="Home">
       <span class="brand-badge">S</span>
       <span>STEPHANIE.E</span>
     </a>
 
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
-      <a href="#catalog">Catalog</a>
-      <a href="#about">About</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#services" data-section="services">Services</a>
+      <a href="#catalog" data-section="catalog">Catalog</a>
+      <a href="#process" data-section="process">How it works</a>
+      <a href="#refer" data-section="refer">Refer</a>
+      <a href="#faq" data-section="faq">FAQ</a>
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     </nav>
 
     <div class="nav-actions">
-      <a href="#contact" class="btn-lime btn-sm">
+      <button class="basket-btn" id="basketBtn" aria-label="Open my order list" data-cursor="List">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4H2V2h4.8l.9 2H21l-3.4 8.2a2 2 0 0 1-1.8 1.3H8.1l-1 1.8V16h12v2H5v-2.6l1.6-2.9L5.2 4Z"/></svg>
+        <span class="basket-count" id="basketCount">0</span>
+      </button>
+      <a href="#contact" class="btn-lime btn-sm magnetic hide-xs">
         Hire / Order <span class="arrow-circle">→</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <main id="main">
+  <!-- ================= HERO ================= -->
   <section id="home" class="hero">
-    <div class="pill-tag reveal">
-      <span class="pill-badge">110%</span>
-      <span>Product Importation • Sales &amp; Product Management • 2,000+ Nationwide Clients</span>
-    </div>
-
-    <h1 class="hero-title reveal">HELLO, I'M <span class="text-stroke">STEPHANIE</span></h1>
-
-    <p class="hero-subtitle reveal">
-      Ejiogu Onyinyechi Stephanie — Commercial sales and product specialist with hands-on product importation experience and a dedicated home &amp; kitchenware supply network serving 2,000+ customers nationwide at a 110% satisfaction standard.
-    </p>
-
-    <div class="hero-cta-group reveal">
-      <a href="#catalog" class="btn-lime">
-        Explore Supply &amp; Services <span class="arrow-circle">→</span>
-      </a>
-      <a href="#contact" class="btn-dark">
-        Request Proposal <span class="arrow-circle">→</span>
-      </a>
-    </div>
-
-    <!-- Main Character Cutout Card -->
-    <div class="hero-visual-card reveal" id="heroVisualCard">
-      <div class="floating-chip chip-top-left">2,000+ Nationwide Clients</div>
-      <div class="floating-chip chip-top-right">RSU • Human Anatomy</div>
-
-      <div class="burst-lines left-burst" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+    <div class="hero-copy">
+      <div class="avail-pill reveal">
+        <span class="pulse"></span>
+        Available for orders, roles &amp; events
       </div>
+
+      <h1 class="hero-title" aria-label="Hello, I'm Stephanie">
+        <span class="split-line" data-split>HELLO, I'M</span>
+        <span class="split-line text-stroke" data-split>STEPHANIE</span>
+      </h1>
+
+      <p class="hero-rotator reveal" aria-hidden="true">
+        I <span class="rotator-word" id="rotatorWord">source products</span><span class="caret">|</span>
+      </p>
+
+      <p class="hero-subtitle reveal">
+        Commercial sales and product specialist with hands-on importation experience, running a home &amp; kitchenware supply network trusted by <strong>2,000+ customers nationwide</strong>.
+      </p>
+
+      <div class="hero-cta-group reveal">
+        <a href="#catalog" class="btn-lime magnetic" data-cursor="Shop">
+          Browse &amp; Order <span class="arrow-circle">→</span>
+        </a>
+        <a href="#contact" class="btn-dark magnetic" data-cursor="Talk">
+          Hire Stephanie <span class="arrow-circle">→</span>
+        </a>
+      </div>
+
+      <ul class="trust-row reveal" aria-label="Highlights">
+        <li><strong><span data-count="2000" data-format="comma">0</span>+</strong><span>Customers</span></li>
+        <li><strong><span data-count="110">0</span>%</strong><span>Satisfaction</span></li>
+        <li><strong>🇳🇬</strong><span>Nationwide delivery</span></li>
+      </ul>
+    </div>
+
+    <!-- Hero visual -->
+    <div class="hero-visual-card reveal" id="heroVisualCard">
+      <div class="floating-chip chip-top-left float-a">🛒 2,000+ clients</div>
+      <div class="floating-chip chip-top-right float-b">🎓 RSU • Human Anatomy</div>
+
+      <a href="#refer" class="spin-badge" aria-label="Refer Stephanie" data-cursor="Refer">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="circlePath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+          <text><textPath href="#circlePath" textLength="286" lengthAdjust="spacingAndGlyphs">ORDER ✦ HIRE ✦ REFER ✦ ORDER ✦ HIRE ✦ REFER ✦</textPath></text>
+        </svg>
+        <span class="spin-core">↗</span>
+      </a>
+
+      <div class="burst-lines left-burst" aria-hidden="true"><span></span><span></span><span></span></div>
 
       <div class="jagged-backdrop" id="jaggedCutout">
         <div class="character-frame">
-          <img src="hero.jpg" alt="Ejiogu Onyinyechi Stephanie" class="character-img" />
+          <img src="hero.jpeg" alt="Ejiogu Onyinyechi Stephanie" class="character-img" data-fallback="S" />
+          <div class="frame-glare" id="frameGlare"></div>
         </div>
       </div>
 
-      <div class="burst-lines right-burst" aria-hidden="true">
-        <span></span>
-        <span></span>
-      </div>
+      <div class="burst-lines right-burst" aria-hidden="true"><span></span><span></span></div>
 
       <div class="hero-floating-tag">
-        <span class="dot"></span> 110% Customer Satisfaction • Import &amp; Retail Supply
-      </div>
-    </div>
-
-    <!-- Key Metrics Strip -->
-    <div class="metrics-bar reveal">
-      <div class="metric-item">
-        <strong>110%</strong>
-        <span>Customer Satisfaction</span>
-      </div>
-      <div class="metric-item">
-        <strong>2,000+</strong>
-        <span>Customers Nationwide</span>
-      </div>
-      <div class="metric-item">
-        <strong>Import + Sales</strong>
-        <span>Sourcing &amp; Management</span>
+        <span class="dot"></span> Usually replies fast on WhatsApp
       </div>
     </div>
   </section>
 
-  <!-- Kinetic Neo-Brutalist Marquee -->
+  <!-- Marquee -->
   <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <span>PRODUCT IMPORTATION</span> ✦
-      <span>110% SATISFACTION</span> ✦
-      <span>2,000+ NATIONWIDE CUSTOMERS</span> ✦
-      <span>SALES MANAGEMENT</span> ✦
-      <span>PRODUCT MANAGEMENT</span> ✦
-      <span>KITCHEN &amp; HOME SUPPLY</span> ✦
-      <span>EVENT USHERING</span> ✦
-      <span>PRODUCT IMPORTATION</span> ✦
-      <span>110% SATISFACTION</span> ✦
-      <span>2,000+ NATIONWIDE CUSTOMERS</span> ✦
-      <span>SALES MANAGEMENT</span> ✦
-      <span>PRODUCT MANAGEMENT</span> ✦
+    <div class="marquee-track" data-marquee>
+      <span>PRODUCT IMPORTATION</span><b>✦</b>
+      <span>110% SATISFACTION</span><b>✦</b>
+      <span>2,000+ NATIONWIDE CUSTOMERS</span><b>✦</b>
+      <span>SALES MANAGEMENT</span><b>✦</b>
+      <span>PRODUCT MANAGEMENT</span><b>✦</b>
+      <span>KITCHEN &amp; HOME SUPPLY</span><b>✦</b>
+      <span>EVENT USHERING</span><b>✦</b>
     </div>
   </div>
 
-  <!-- 3-Column Value Strip -->
-  <section id="services" class="pillars-section">
-    <div class="pillar-card reveal">
-      <span class="pillar-num">01</span>
-      <h2>Import &amp; Kitchen Supply</h2>
-      <p>
-        Experienced in importing and distributing durable home and kitchen utensils, cookware, and appliances—trusted by 2,000+ customers nationwide with a 110% satisfaction commitment.
-      </p>
+  <!-- ================= BENTO: AT A GLANCE ================= -->
+  <section class="bento-section" aria-labelledby="glanceTitle">
+    <div class="section-header reveal">
+      <span class="eyebrow">At a Glance</span>
+      <h2 class="section-title" id="glanceTitle">Why people <span class="hl">come back</span> — and bring friends</h2>
     </div>
 
-    <div class="pillar-card pillar-divider reveal">
-      <span class="pillar-num">02</span>
-      <h2>Sales &amp; Product Ops</h2>
-      <p>
-        Proven strength in buying and selling, product positioning, client retention, and persuasive commercial communication that converts inquiries into repeat business.
-      </p>
-    </div>
+    <div class="bento">
+      <article class="bento-card b-customers reveal spotlight-card">
+        <span class="bento-label">Customers served</span>
+        <strong class="bento-big"><span data-count="2000" data-format="comma">0</span>+</strong>
+        <p>Households and businesses supplied with kitchen &amp; home essentials across the country.</p>
+        <div class="avatar-stack" aria-hidden="true">
+          <i style="--h:72">A</i><i style="--h:260">C</i><i style="--h:40">T</i><i style="--h:300">B</i><i style="--h:150">O</i><i class="more">+2k</i>
+        </div>
+      </article>
 
-    <div class="pillar-card pillar-divider reveal">
-      <span class="pillar-num">03</span>
-      <h2>Executive Event Ushering</h2>
-      <p>
-        Composed, articulate front-of-house protocol and guest experience management tailored for corporate events, brand launches, and high-profile gatherings.
-      </p>
+      <article class="bento-card b-ring reveal spotlight-card">
+        <span class="bento-label">Satisfaction standard</span>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" class="ring-track" />
+            <circle cx="60" cy="60" r="50" class="ring-fill" pathLength="100" />
+          </svg>
+          <strong class="ring-num"><span data-count="110">0</span>%</strong>
+        </div>
+        <p>Going past 100% for every customer.</p>
+      </article>
+
+      <article class="bento-card b-delivery reveal spotlight-card">
+        <span class="bento-label">Nationwide fulfillment</span>
+        <div class="route" aria-hidden="true">
+          <svg viewBox="0 0 240 90" preserveAspectRatio="none">
+            <path id="routePath" d="M10,70 C60,10 110,90 150,40 S220,20 230,30" />
+          </svg>
+          <span class="route-pin start">📦</span>
+          <span class="route-truck">🚚</span>
+          <span class="route-pin end">🏠</span>
+        </div>
+        <p>From import to your doorstep.</p>
+      </article>
+
+      <article class="bento-card b-products reveal spotlight-card">
+        <span class="bento-label">What I supply</span>
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>🍳 Cookware sets</span><span>🥤 Heavy-duty blenders</span><span>🫖 Stainless kettles</span><span>🍲 Food warmers</span><span>🍽️ Dining pieces</span><span>🥄 Kitchen utensils</span>
+            <span>🍳 Cookware sets</span><span>🥤 Heavy-duty blenders</span><span>🫖 Stainless kettles</span><span>🍲 Food warmers</span><span>🍽️ Dining pieces</span><span>🥄 Kitchen utensils</span>
+          </div>
+        </div>
+        <p class="sr-only">Cookware sets, heavy-duty blenders, stainless kettles, food warmers, dining pieces and kitchen utensils.</p>
+      </article>
+
+      <article class="bento-card b-study reveal spotlight-card">
+        <span class="bento-label">Currently</span>
+        <strong class="bento-mid">B.Sc. Human Anatomy</strong>
+        <p>Rivers State University — studying while running a nationwide supply business.</p>
+      </article>
+
+      <article class="bento-card b-save reveal">
+        <span class="bento-label">One tap</span>
+        <strong class="bento-mid">Save my contact</strong>
+        <p>Keep my number handy for your next order.</p>
+        <button class="btn-lime btn-sm save-contact" data-cursor="Save">Save contact <span class="arrow-circle">↓</span></button>
+      </article>
     </div>
   </section>
 
-  <!-- Featured Catalog / Services Section -->
+  <!-- ================= SERVICES ================= -->
+  <section id="services" class="pillars-section">
+    <div class="section-header reveal">
+      <span class="eyebrow">What I Do</span>
+      <h2 class="section-title">Three ways to <span class="hl">work together</span></h2>
+    </div>
+
+    <div class="pillars-grid">
+      <article class="pillar-card reveal spotlight-card" data-cursor="Explore">
+        <span class="pillar-bignum" aria-hidden="true">01</span>
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M8 20h32v4a16 16 0 0 1-32 0v-4Z" /><path d="M4 20h40M18 12c0-3 4-3 4-6M26 12c0-3 4-3 4-6" /></svg>
+        </div>
+        <span class="pillar-num">For buyers &amp; retailers</span>
+        <h3>Import &amp; Kitchen Supply</h3>
+        <p>Experienced in importing and distributing durable home and kitchen utensils, cookware, and appliances—trusted by 2,000+ customers nationwide with a 110% satisfaction commitment.</p>
+        <a href="#catalog" class="pillar-link" data-filter-jump="kitchen">See products →</a>
+      </article>
+
+      <article class="pillar-card reveal spotlight-card" data-cursor="Explore">
+        <span class="pillar-bignum" aria-hidden="true">02</span>
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M6 40 18 26l8 8 16-20" /><path d="M32 14h10v10" /></svg>
+        </div>
+        <span class="pillar-num">For brands &amp; employers</span>
+        <h3>Sales &amp; Product Ops</h3>
+        <p>Proven strength in buying and selling, product positioning, client retention, and persuasive commercial communication that converts inquiries into repeat business.</p>
+        <a href="#catalog" class="pillar-link" data-filter-jump="management">See capabilities →</a>
+      </article>
+
+      <article class="pillar-card reveal spotlight-card" data-cursor="Explore">
+        <span class="pillar-bignum" aria-hidden="true">03</span>
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="14" r="7" /><path d="M10 42c0-8 6-14 14-14s14 6 14 14" /><path d="M24 28v6" /></svg>
+        </div>
+        <span class="pillar-num">For event planners</span>
+        <h3>Executive Event Ushering</h3>
+        <p>Composed, articulate front-of-house protocol and guest experience management tailored for corporate events, brand launches, and high-profile gatherings.</p>
+        <a href="#catalog" class="pillar-link" data-filter-jump="ushering">Book ushering →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= CATALOG ================= -->
   <section id="catalog" class="catalog-section">
     <div class="section-header reveal">
       <span class="eyebrow">Commercial Portfolio &amp; Supply</span>
-      <h2 class="section-title">Featured Product Lines &amp; Capabilities</h2>
-      <p class="section-desc">
-        Reliable imported homeware alongside high-impact sales management, copywriting, and event ushering.
-      </p>
+      <h2 class="section-title">Featured Product Lines &amp; <span class="hl">Capabilities</span></h2>
+      <p class="section-desc">Tap <strong>+ Add</strong> on anything you want, then send your whole list on WhatsApp in one message.</p>
     </div>
 
-    <!-- Filter Tabs -->
     <div class="filter-bar reveal" role="tablist">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="kitchen">Imported Kitchen Supply</button>
-      <button class="filter-btn" data-filter="management">Sales &amp; Product</button>
-      <button class="filter-btn" data-filter="ushering">Event Ushering</button>
+      <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <sup>4</sup></button>
+      <button class="filter-btn" data-filter="kitchen" role="tab" aria-selected="false">Kitchen Supply <sup>2</sup></button>
+      <button class="filter-btn" data-filter="management" role="tab" aria-selected="false">Sales &amp; Product <sup>1</sup></button>
+      <button class="filter-btn" data-filter="ushering" role="tab" aria-selected="false">Event Ushering <sup>1</sup></button>
     </div>
 
-    <!-- Cards Grid -->
     <div class="catalog-grid" id="catalogGrid">
       <article class="item-card tilt-card reveal" data-category="kitchen">
         <div class="item-img-wrap">
-          <img src="utensils-1.jpg" alt="Imported Cookware & Blenders Inventory" />
+          <img src="utensils-1.jpg" alt="Imported cookware and blenders inventory" loading="lazy" data-fallback="🍳" />
           <span class="item-tag">Import &amp; Wholesale</span>
         </div>
         <div class="item-body">
           <h3>Imported Cookware &amp; Blenders</h3>
           <p>Sourced and imported cookware sets, heavy-duty blenders, and kitchen essentials built for daily performance and nationwide fulfillment.</p>
-          <button class="btn-card-action" data-order="Imported Cookware & Blenders">
-            Request Wholesale &amp; Retail Quote →
-          </button>
+          <div class="card-actions">
+            <button class="btn-add" data-add="Imported Cookware & Blenders">+ Add</button>
+            <button class="btn-card-action" data-order="Imported Cookware & Blenders" data-type="Imported Kitchen & Home Utensils Order">Ask for price →</button>
+          </div>
         </div>
+        <div class="card-glare" aria-hidden="true"></div>
       </article>
 
       <article class="item-card tilt-card reveal" data-category="kitchen">
         <div class="item-img-wrap">
-          <img src="utensils-2.jpg" alt="Stainless Kettles, Warmers & Dining Essentials" />
-          <span class="item-tag">2,000+ Clients Served</span>
+          <img src="utensils-2.jpg" alt="Stainless kettles, warmers and dining essentials" loading="lazy" data-fallback="🫖" />
+          <span class="item-tag">Best for homes</span>
         </div>
         <div class="item-body">
           <h3>Stainless Kettles, Warmers &amp; Utensils</h3>
           <p>High-demand household warmers, kettles, dining pieces, and practical utensils backed by a 110% customer satisfaction standard.</p>
-          <button class="btn-card-action" data-order="Stainless Kettles, Warmers & Utensils">
-            Place Order →
-          </button>
+          <div class="card-actions">
+            <button class="btn-add" data-add="Stainless Kettles, Warmers & Utensils">+ Add</button>
+            <button class="btn-card-action" data-order="Stainless Kettles, Warmers & Utensils" data-type="Imported Kitchen & Home Utensils Order">Ask for price →</button>
+          </div>
         </div>
+        <div class="card-glare" aria-hidden="true"></div>
       </article>
 
       <article class="item-card tilt-card reveal" data-category="management">
         <div class="item-img-wrap">
-          <img src="utensils-3.jpg" alt="Sales & Product Management Operations" />
+          <img src="utensils-3.jpg" alt="Sales and product management operations" loading="lazy" data-fallback="📈" />
           <span class="item-tag">Sales &amp; Product</span>
         </div>
         <div class="item-body">
           <h3>Sales, Product Management &amp; Copy</h3>
           <p>End-to-end product merchandising, active customer engagement, sales execution, and clear, persuasive written communication.</p>
-          <button class="btn-card-action" data-order="Sales & Product Management Services">
-            Engage for Role / Project →
-          </button>
+          <div class="card-actions">
+            <button class="btn-card-action" data-order="Sales & Product Management Services" data-type="Sales / Product Management Opportunity">Engage for role / project →</button>
+          </div>
         </div>
+        <div class="card-glare" aria-hidden="true"></div>
       </article>
 
       <article class="item-card tilt-card reveal" data-category="ushering">
         <div class="item-img-wrap ushering-banner">
           <div class="ushering-badge">PROTOCOL &amp; HOSPITALITY</div>
+          <div class="ushering-rings" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="item-body">
           <h3>Corporate &amp; Event Ushering</h3>
           <p>Polished guest reception, crowd flow support, and brand-aligned hospitality for events of every scale.</p>
-          <button class="btn-card-action" data-order="Event Ushering Services">
-            Book Event Ushering →
-          </button>
+          <div class="card-actions">
+            <button class="btn-card-action" data-order="Event Ushering Services" data-type="Event Ushering Booking">Book event ushering →</button>
+          </div>
         </div>
+        <div class="card-glare" aria-hidden="true"></div>
       </article>
     </div>
   </section>
 
-  <!-- About, Education & Core Strengths -->
+  <!-- ================= PROCESS ================= -->
+  <section id="process" class="process-section">
+    <div class="section-header reveal">
+      <span class="eyebrow">How Ordering Works</span>
+      <h2 class="section-title">From inquiry to your door in <span class="hl">4 steps</span></h2>
+    </div>
+
+    <div class="process-wrap" id="processTrack">
+      <div class="process-line" aria-hidden="true"><i id="processFill"></i></div>
+      <ol class="process-track">
+        <li class="process-step reveal"><span class="step-dot">1</span><h3>Pick</h3><p>Browse the catalog and add what you need to your list.</p></li>
+        <li class="process-step reveal"><span class="step-dot">2</span><h3>Message</h3><p>Send your list straight to WhatsApp with quantities and location.</p></li>
+        <li class="process-step reveal"><span class="step-dot">3</span><h3>Confirm</h3><p>Get pricing and availability, then confirm your order.</p></li>
+        <li class="process-step reveal"><span class="step-dot">4</span><h3>Receive</h3><p>Your order is fulfilled and delivered, wherever you are in the country.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= REFER ================= -->
+  <section id="refer" class="refer-section">
+    <div class="refer-card reveal">
+      <div class="refer-copy">
+        <span class="eyebrow">Spread the Word</span>
+        <h2>Know someone who needs <span class="hl">this?</span></h2>
+        <p>Most of my customers come through people like you. Send my page to a friend, a business, or an event planner in one tap — it's the biggest favour you can do me.</p>
+
+        <div class="refer-tabs" role="tablist" aria-label="Who are you referring">
+          <button class="refer-tab active" role="tab" aria-selected="true" data-msg="kitchen">🍳 Someone buying kitchenware</button>
+          <button class="refer-tab" role="tab" aria-selected="false" data-msg="hire">💼 A company hiring</button>
+          <button class="refer-tab" role="tab" aria-selected="false" data-msg="event">🎟️ An event planner</button>
+        </div>
+
+        <div class="refer-preview" aria-live="polite">
+          <small>Message preview</small>
+          <p id="referPreview"></p>
+        </div>
+
+        <div class="refer-actions">
+          <button class="btn-lime magnetic" id="referWhatsApp" data-cursor="Share">
+            Share on WhatsApp <span class="arrow-circle">→</span>
+          </button>
+          <button class="btn-dark" id="referCopy">Copy link</button>
+          <button class="btn-dark" id="referNative" hidden>More apps…</button>
+        </div>
+      </div>
+
+      <div class="refer-visual" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-head"><span class="ph-avatar">S</span><div><b>Stephanie.E</b><small>online</small></div></div>
+          <div class="bubble in">Hi! Do you know anyone who needs kitchen supplies? 🙂</div>
+          <div class="bubble out" id="phoneBubble">Yes! Sending them your page now 👇</div>
+          <div class="bubble out link-bubble"><b>STEPHANIE.E</b><small>Order • Hire • Refer</small></div>
+          <div class="bubble in typing"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEW PROMPT ================= -->
+  <section class="review-section">
+    <div class="review-card reveal">
+      <div class="stars" id="stars" role="radiogroup" aria-label="Rate your experience">
+        <button data-star="1" aria-label="1 star">★</button>
+        <button data-star="2" aria-label="2 stars">★</button>
+        <button data-star="3" aria-label="3 stars">★</button>
+        <button data-star="4" aria-label="4 stars">★</button>
+        <button data-star="5" aria-label="5 stars">★</button>
+      </div>
+      <div>
+        <h3>Ordered or worked with me before?</h3>
+        <p>Tap the stars and send me a quick review on WhatsApp. Your words help the next customer trust me.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
   <section id="about" class="about-section">
     <div class="about-grid">
-      <div class="about-box reveal">
+      <div class="about-box reveal spotlight-card">
         <span class="eyebrow">Credentials &amp; Track Record</span>
         <h3>Education &amp; Commercial Experience</h3>
         <ul class="timeline-list">
-          <li>
-            <strong>Product Importation &amp; Home Utensils Supply</strong>
-            <span>Sourcing, importing, and distributing household &amp; kitchen items to 2,000+ customers nationwide with a 110% satisfaction benchmark</span>
-          </li>
-          <li>
-            <strong>Rivers State University (RSU)</strong>
-            <span>B.Sc. Human Anatomy (In Progress)</span>
-          </li>
-          <li>
-            <strong>Randolph Comprehensive College</strong>
-            <span>Secondary School Education</span>
-          </li>
+          <li><strong>Product Importation &amp; Home Utensils Supply</strong><span>Sourcing, importing, and distributing household &amp; kitchen items to 2,000+ customers nationwide with a 110% satisfaction benchmark</span></li>
+          <li><strong>Rivers State University (RSU)</strong><span>B.Sc. Human Anatomy (In Progress)</span></li>
+          <li><strong>Randolph Comprehensive College</strong><span>Secondary School Education</span></li>
         </ul>
       </div>
 
-      <div class="about-box reveal">
+      <div class="about-box reveal spotlight-card">
         <span class="eyebrow">Core Competencies</span>
         <h3>Commercial &amp; Interpersonal Strengths</h3>
+        <p class="skills-hint">Tap a skill ✦</p>
         <div class="skills-cloud">
-          <span class="skill-chip">Product Importation</span>
-          <span class="skill-chip">Sales Management</span>
-          <span class="skill-chip">Product Management</span>
-          <span class="skill-chip">Buying &amp; Selling</span>
-          <span class="skill-chip">Client Communication</span>
-          <span class="skill-chip">Commercial Writing</span>
-          <span class="skill-chip">Kitchen &amp; Home Supply</span>
-          <span class="skill-chip">Event Ushering</span>
+          <button class="skill-chip" data-desc="Sourcing and bringing in quality goods from abroad for local customers.">Product Importation</button>
+          <button class="skill-chip" data-desc="Driving sales targets, pipelines and repeat customers.">Sales Management</button>
+          <button class="skill-chip" data-desc="Positioning, merchandising and managing product lines end to end.">Product Management</button>
+          <button class="skill-chip" data-desc="Buying smart and selling well — the core of commerce.">Buying &amp; Selling</button>
+          <button class="skill-chip" data-desc="Clear, warm and responsive communication with every client.">Client Communication</button>
+          <button class="skill-chip" data-desc="Persuasive product copy and professional written communication.">Commercial Writing</button>
+          <button class="skill-chip" data-desc="A dependable network supplying home and kitchen essentials.">Kitchen &amp; Home Supply</button>
+          <button class="skill-chip" data-desc="Front-of-house protocol and guest experience at events.">Event Ushering</button>
         </div>
+        <div class="skill-detail" id="skillDetail">Each skill tells you a little more.</div>
       </div>
     </div>
   </section>
 
-  <!-- Contact & Quick Order Section -->
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="faq-section">
+    <div class="section-header reveal">
+      <span class="eyebrow">Quick Answers</span>
+      <h2 class="section-title">Questions people <span class="hl">usually ask</span></h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item reveal" open>
+        <summary>How do I place an order?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Tap <strong>+ Add</strong> on the products you want, open your list, and send it on WhatsApp. You can also message me directly on 09040319823.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Do you deliver outside my city?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Yes — orders are fulfilled nationwide. Include your delivery location in your message so I can confirm the details.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Can I buy in bulk or for resale?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Yes. Both retail and wholesale quotes are available — just mention the quantities you need.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>How much do items cost?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Prices depend on the item and quantity. Send your list and I'll reply with current pricing and availability.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Are you open to sales or product roles, or event bookings?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Yes. Choose "Sales / Product Role" or "Event Ushering" in the form below and share the details.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
   <section id="contact" class="contact-section">
     <div class="contact-card reveal">
-      <span class="eyebrow">Direct Inquiries</span>
-      <h2>Partner, Order, or Hire Stephanie</h2>
-      <p>Connect directly by phone or email, or submit an instant WhatsApp message for orders, roles, or events.</p>
+      <div class="contact-head">
+        <div>
+          <span class="eyebrow">Direct Inquiries</span>
+          <h2>Partner, Order, or <span class="hl">Hire Stephanie</span></h2>
+          <p>Call, email, or send an instant WhatsApp message for orders, roles, or events.</p>
+        </div>
+        <div class="status-pill"><span class="pulse"></span> Usually replies on WhatsApp</div>
+      </div>
 
       <div class="contact-pills">
         <div class="info-pill">
-          <div>
-            <small>Phone / WhatsApp</small>
-            <strong>09040319823</strong>
+          <div><small>Phone / WhatsApp</small><strong>09040319823</strong></div>
+          <div class="pill-actions">
+            <a class="copy-btn" href="tel:+2349040319823">Call</a>
+            <button class="copy-btn" data-copy="09040319823">Copy</button>
           </div>
-          <button class="copy-btn" data-copy="09040319823">Copy</button>
         </div>
-
         <div class="info-pill">
-          <div>
-            <small>Recommended Professional Email</small>
-            <strong>stephanie.ejiogu@gmail.com</strong>
+          <div><small>Professional Email</small><strong>Stephanie.ejiogu3@gmail.com</strong></div>
+          <div class="pill-actions">
+            <a class="copy-btn" href="mailto:Stephanie.ejiogu3@gmail.com">Mail</a>
+            <button class="copy-btn" data-copy="Stephanie.ejiogu3@gmail.com">Copy</button>
           </div>
-          <button class="copy-btn" data-copy="stephanie.ejiogu@gmail.com">Copy</button>
         </div>
-
         <div class="info-pill">
-          <div>
-            <small>Personal Email</small>
-            <strong>stephqnieejiogu963@gmail.com</strong>
+          <div><small>Personal Email</small><strong>stephqnieejiogu963@gmail.com</strong></div>
+          <div class="pill-actions">
+            <a class="copy-btn" href="mailto:stephqnieejiogu963@gmail.com">Mail</a>
+            <button class="copy-btn" data-copy="stephqnieejiogu963@gmail.com">Copy</button>
           </div>
-          <button class="copy-btn" data-copy="stephqnieejiogu963@gmail.com">Copy</button>
         </div>
       </div>
 
-      <form id="inquiryForm" class="inquiry-form">
-        <input type="text" id="clientName" placeholder="Your Name / Business" required />
-        <select id="inquiryType">
-          <option value="Imported Kitchen & Home Utensils Order">Imported Kitchen &amp; Home Utensils Order</option>
-          <option value="Sales / Product Management Opportunity">Sales / Product Management Opportunity</option>
-          <option value="Event Ushering Booking">Event Ushering Booking</option>
-          <option value="Writing / Partnership Inquiry">Writing / Partnership Inquiry</option>
-        </select>
-        <textarea id="clientMessage" rows="3" placeholder="Share product quantities, delivery location, or role/event details..." required></textarea>
-        <button type="submit" class="btn-lime full-width">
-          Send via WhatsApp <span class="arrow-circle">→</span>
+      <form id="inquiryForm" class="inquiry-form" novalidate>
+        <div class="field">
+          <input type="text" id="clientName" placeholder=" " required autocomplete="name" />
+          <label for="clientName">Your name / business</label>
+        </div>
+
+        <div class="type-chips" role="radiogroup" aria-label="Inquiry type">
+          <button type="button" class="type-chip active" data-value="Imported Kitchen & Home Utensils Order">🍳 Kitchen order</button>
+          <button type="button" class="type-chip" data-value="Sales / Product Management Opportunity">📈 Sales / Product role</button>
+          <button type="button" class="type-chip" data-value="Event Ushering Booking">🎟️ Event ushering</button>
+          <button type="button" class="type-chip" data-value="Writing / Partnership Inquiry">✍️ Writing / Partnership</button>
+        </div>
+        <input type="hidden" id="inquiryType" value="Imported Kitchen & Home Utensils Order" />
+
+        <div class="form-basket" id="formBasket" hidden>
+          <small>Your order list</small>
+          <ul id="formBasketList"></ul>
+        </div>
+
+        <div class="field">
+          <textarea id="clientMessage" rows="4" placeholder=" " required maxlength="600"></textarea>
+          <label for="clientMessage">Quantities, delivery location, or role/event details…</label>
+          <span class="char-count" id="charCount">0 / 600</span>
+        </div>
+
+        <button type="submit" class="btn-lime full-width magnetic send-btn" data-cursor="Send">
+          <span class="send-label">Send via WhatsApp</span> <span class="arrow-circle">→</span>
         </button>
+        <p class="form-note">Opens WhatsApp with your message ready — nothing is sent until you tap send there.</p>
       </form>
     </div>
   </section>
+  </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Ejiogu Onyinyechi Stephanie. All rights reserved.</p>
+    <div class="footer-giant" aria-hidden="true">STEPHANIE<span>.</span>E</div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#refer">Refer a friend</a>
+      <a href="#faq">FAQ</a>
+      <button class="save-contact link-btn">Save contact</button>
+    </nav>
+    <div class="footer-row">
+      <p>© <span id="year"></span> Ejiogu Onyinyechi Stephanie. All rights reserved.</p>
+      <a href="#home" class="footer-top">Back to top ↑</a>
+    </div>
   </footer>
+
+  <!-- Order list drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Order list" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Your Order List</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+    </div>
+    <ul class="drawer-list" id="drawerList"></ul>
+    <div class="drawer-empty" id="drawerEmpty">
+      <span>🧺</span>
+      <p>Nothing here yet. Add products from the catalog.</p>
+      <a href="#catalog" class="btn-dark btn-sm" id="drawerBrowse">Browse catalog</a>
+    </div>
+    <div class="drawer-foot">
+      <button class="btn-dark full-width" id="drawerClear">Clear list</button>
+      <button class="btn-lime full-width" id="drawerCheckout">Continue to message <span class="arrow-circle">→</span></button>
+    </div>
+  </aside>
+
+  <!-- Desktop floating actions -->
+  <a class="fab-whatsapp" href="https://wa.me/2349040319823" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-cursor="Chat">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.5-.4Z"/></svg>
+  </a>
+  <button class="fab-top" id="fabTop" aria-label="Back to top">↑</button>
+
+  <!-- Mobile action bar -->
+  <nav class="mobile-bar" aria-label="Quick actions">
+    <a href="tel:+2349040319823"><span aria-hidden="true">📞</span>Call</a>
+    <a href="https://wa.me/2349040319823" target="_blank" rel="noopener" class="mb-main"><span aria-hidden="true">💬</span>WhatsApp</a>
+    <button id="mbList"><span aria-hidden="true">🧺</span>List<b id="mbCount" hidden>0</b></button>
+    <a href="#refer"><span aria-hidden="true">↗</span>Refer</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
