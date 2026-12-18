@@ -724,7 +724,7 @@ button { font-family: inherit; }
 .jagged-backdrop {
   position: relative;
   width: clamp(245px, 42vw, 315px);
-  height: clamp(310px, 50vw, 390px);
+  height: clamp(345px, 58vw, 440px);
   background: linear-gradient(160deg, var(--accent-purple), #7c5cf0 60%, var(--accent-lime));
   padding: 6px;
   clip-path: polygon(14% 0%, 84% 4%, 98% 22%, 88% 48%, 100% 76%, 84% 98%, 16% 96%, 2% 72%, 12% 45%, 0% 20%);
@@ -749,13 +749,15 @@ button { font-family: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  /* Tall portrait: frame the face and crossed arms, not the curtain above */
+  object-position: 50% 56%;
   display: block;
-  transform: scale(1.04);
+  transform: scale(1);
+  transform-origin: 50% 40%;
   transition: transform 0.8s var(--ease-out), filter 0.5s;
 }
 
-.hero-visual-card:hover .character-img { transform: scale(1.1); }
+.hero-visual-card:hover .character-img { transform: scale(1.04); }
 
 .frame-glare {
   position: absolute;
